@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>✅ Application Submitted</h1>
+<p>Transaction ID: <strong>{{ txn }}</strong></p>
+<p>Job: {{ application.job_role }}</p>
+<p>Status: {{ application.payment_status }}</p>
+<a class="btn" href="{{ url_for('index') }}">Home</a>
+{% endblock %}

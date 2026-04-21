@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: patnametro
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn app:app --workers 3 --threads 2 --timeout 120 --access-logfile - --error-logfile -"
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_APP
+        value: app.py
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: patnametro-db
+          property: connectionString
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: MAIL_SERVER
+        sync: false
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USE_TLS
+        value: "true"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_DEFAULT_SENDER
+        sync: false
+      - key: BASE_URL
+        sync: false
+
+databases:
+  - name: patnametro-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"

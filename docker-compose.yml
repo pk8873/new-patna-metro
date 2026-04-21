@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    container_name: patna_metro_web
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://metro:metro@db:5432/metro
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/static/uploads
+
+  db:
+    image: postgres:16-alpine
+    container_name: patna_metro_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: metro
+      POSTGRES_PASSWORD: metro
+      POSTGRES_DB: metro
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metro -d metro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  uploads:

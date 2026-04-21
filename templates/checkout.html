@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Payment — ₹250</h1>
+<p>Application #{{ application.id }} — {{ application.job_role }}</p>
+<button id="pay" class="btn">Pay Now</button>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('pay').onclick = function () {
+  var rzp = new Razorpay({
+    key: "{{ razorpay_key_id }}",
+    amount: {{ order.amount }},
+    currency: "INR",
+    order_id: "{{ order.id }}",
+    name: "Patna Metro",
+    description: "Application Fee",
+    handler: function (resp) {
+      fetch("{{ url_for('verify_payment') }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(resp)
+      }).then(r => r.json()).then(d => {
+        if (d.status === "success") window.location = d.redirect;
+        else alert("Payment verification failed");
+      });
+    }
+  });
+  rzp.open();
+};
+</script>
+{% endblock %}

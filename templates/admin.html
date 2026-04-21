@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:1200px;margin:2rem auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+    <h2>Admin Dashboard</h2>
+    <span class="badge">{{ current_user.email }}</span>
+  </div>
+
+  <form method="get" style="margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+    <input type="text" name="q" placeholder="Search name / email / phone / txn"
+           value="{{ q or '' }}" style="flex:1;min-width:200px;padding:.5rem;">
+    <select name="status" style="padding:.5rem;">
+      <option value="">All statuses</option>
+      <option value="Pending" {% if status=='Pending' %}selected{% endif %}>Pending</option>
+      <option value="Completed" {% if status=='Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <select name="role" style="padding:.5rem;">
+      <option value="">All roles</option>
+      <option value="supervisor" {% if role=='supervisor' %}selected{% endif %}>Supervisor</option>
+      <option value="maintenance" {% if role=='maintenance' %}selected{% endif %}>Maintenance</option>
+      <option value="ticket_checker" {% if role=='ticket_checker' %}selected{% endif %}>Ticket Checker</option>
+    </select>
+    <button type="submit" class="btn">Filter</button>
+    <a href="{{ url_for('admin') }}" class="btn">Reset</a>
+  </form>
+
+  <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
+    <div class="card">Total: <strong>{{ stats.total }}</strong></div>
+    <div class="card">Paid: <strong>{{ stats.paid }}</strong></div>
+    <div class="card">Pending: <strong>{{ stats.pending }}</strong></div>
+  </div>
+
+  <div style="overflow-x:auto;">
+  <table style="width:100%;border-collapse:collapse;">
+    <thead style="background:#0f1b3d;color:#fff;">
+      <tr>
+        <th style="padding:.6rem;">#</th>
+        <th style="padding:.6rem;">Candidate</th>
+        <th style="padding:.6rem;">Email</th>
+        <th style="padding:.6rem;">Role</th>
+        <th style="padding:.6rem;">Phone</th>
+        <th style="padding:.6rem;">DOB</th>
+        <th style="padding:.6rem;">Status</th>
+        <th style="padding:.6rem;">Txn ID</th>
+        <th style="padding:.6rem;">Applied</th>
+        <th style="padding:.6rem;">Docs</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for a in applications %}
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:.5rem;">{{ a.id }}</td>
+        <td style="padding:.5rem;">{{ a.user.full_name }}</td>
+        <td style="padding:.5rem;">{{ a.user.email }}</td>
+        <td style="padding:.5rem;">{{ a.job_role }}</td>
+        <td style="padding:.5rem;">{{ a.phone }}</td>
+        <td style="padding:.5rem;">{{ a.dob }}</td>
+        <td style="padding:.5rem;">
+          <span style="padding:.2rem .5rem;border-radius:4px;color:#fff;
+            background:{{ '#16a34a' if a.payment_status=='Completed' else '#d97706' }};">
+            {{ a.payment_status }}
+          </span>
+        </td>
+        <td style="padding:.5rem;font-family:monospace;font-size:.8rem;">{{ a.txn_id[:8] if a.txn_id }}…</td>
+        <td style="padding:.5rem;">{{ a.date_applied.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td style="padding:.5rem;">
+          {% if a.candidate_img %}<a href="{{ url_for('static', filename='uploads/' ~ a.candidate_img) }}" target="_blank">Photo</a>{% endif %}
+          {% if a.aadhar_img %} | <a href="{{ url_for('static', filename='uploads/' ~ a.aadhar_img) }}" target="_blank">Aadhaar</a>{% endif %}
+          {% if a.pan_img %} | <a href="{{ url_for('static', filename='uploads/' ~ a.pan_img) }}" target="_blank">PAN</a>{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="10" style="padding:1rem;text-align:center;">No applications found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

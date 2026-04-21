@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Job Application</h1>
+<p class="muted">Upload documents up to <strong>10 MB</strong> each (JPG, PNG, or PDF).</p>
+<form method="POST" enctype="multipart/form-data" class="form">
+  {{ form.hidden_tag() }}
+  <div>{{ form.job_role.label }} {{ form.job_role() }}</div>
+  <div>{{ form.phone.label }} {{ form.phone() }}</div>
+  <div>{{ form.dob.label }} {{ form.dob() }}</div>
+  <div>{{ form.address.label }} {{ form.address() }}</div>
+  <div>{{ form.candidate_img.label }} {{ form.candidate_img() }}</div>
+  <div>{{ form.aadhar_card.label }} {{ form.aadhar_card() }}</div>
+  <div>{{ form.pan_card.label }} {{ form.pan_card() }}</div>
+  {{ form.submit(class="btn") }}
+</form>
+{% endblock %}

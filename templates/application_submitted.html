@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:640px;margin:0 auto;text-align:center">
+  <h1 style="color:#0f4c81">✅ Application Submitted!</h1>
+  <p class="muted">Your application <strong>#{{ application.id }}</strong> has been recorded.</p>
+  <p>Reference: <code>{{ application.txn_id }}</code></p>
+
+  <div style="margin:2rem 0;padding:1.5rem;border:1px solid #ddd;border-radius:8px;background:#f8f9fb">
+    <p style="margin:0 0 1rem"><strong>Step 1 — Download your receipt</strong></p>
+    <a class="btn" href="{{ url_for('application_receipt', app_id=application.id) }}">
+      📄 Download PDF Receipt
+    </a>
+  </div>
+
+  <div style="margin:2rem 0;padding:1.5rem;border:1px solid #ddd;border-radius:8px">
+    <p style="margin:0 0 1rem"><strong>Step 2 — Pay ₹250 to finalize</strong></p>
+    <a class="btn" style="background:#0f4c81;color:#fff" href="{{ url_for('payment', app_id=application.id) }}">
+      Proceed to Payment →
+    </a>
+  </div>
+</div>
+{% endblock %}

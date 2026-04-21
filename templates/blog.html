@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Open Vacancies</h1>
+<ul class="jobs">
+  <li><h3>Supervisor</h3><p>Graduate, age 21–35</p></li>
+  <li><h3>Maintenance Technician</h3><p>ITI/Diploma, age 18–30</p></li>
+  <li><h3>Ticket Checker</h3><p>12th pass, age 18–28</p></li>
+</ul>
+<a class="btn" href="{{ url_for('apply') }}">Apply Now</a>
+{% endblock %}
